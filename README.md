@@ -1,57 +1,52 @@
-# The Urban Plate — Restaurant Management System
+# The Urban Plate
 
-A complete, single-file restaurant management system with **Customer → Kitchen → Waiter → Customer** order flow.
+A restaurant ordering system that runs in the browser. Customers scan a QR code at their table and order, the kitchen prepares it, the waiter serves it, and the manager sees the sales.
 
-![Demo](https://img.shields.io/badge/Demo-Live-brightgreen) ![License](https://img.shields.io/badge/License-MIT-blue) ![Tech](https://img.shields.io/badge/Stack-HTML%2FCSS%2FJS-orange)
+![Start screen where customers open their table](screenshots/start.jpg)
 
-## ✨ Features
+## Technologies
 
-| Role | Capabilities |
-|------|-------------|
-| **Customer** | Scan QR → Browse menu → Order → Track status (Kitchen → Preparing → Ready → Served) → Pay (Apple Pay / Google Pay / PayPal / Card / Cash) → Loyalty points & offers → Play games while waiting → Review dishes & rate waiters |
-| **Waiter** | Accept table requests → View open tables & bills → See ready orders → Mark served → Handle cash payments & calls |
-| **Kitchen** | New orders board → Start preparing → Mark ready → Late-order highlighting (15+ min) |
-| **Manager** | Sales dashboard (today/week/month) → Menu & photo management → Offers & loyalty config → QR code generator (printable sheets) → Reports & settings |
+- HTML, CSS and vanilla JavaScript, all in one file with no build step
+- `localStorage` for data, synced between open tabs
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) for the table QR codes
 
-## 🛠 Tech Stack
-- **Single HTML file** — no build step, no dependencies (except QRCode.js via CDN)
-- **Vanilla JS** — ES6 modules, localStorage persistence with cross-tab sync
-- **CSS Custom Properties** — dark/light themes + custom "warm" theme
-- **Responsive** — mobile-first, bottom nav, touch-friendly
+## Features
 
-## 🚀 Quick Start
+![Menu with the order alongside](screenshots/menu.jpg)
 
-### Local
-```bash
-# Just open the file in a browser
-open "restaurant-v11 (1).html"
-# or serve locally (avoids CORS for QRCode lib)
-npx serve .
-```
+- **Customer**: open a table, browse the menu, add special requests, track the order, pay, earn loyalty points, review dishes and play games while waiting
+- **Waiter**: accept table requests, serve finished orders, answer calls and close tables
+- **Kitchen**: see new orders, start preparing, mark them ready and spot orders older than 15 minutes
+- **Manager**: view sales, add dishes and photos, set up offers, print table QR codes and export sales to CSV
 
-### Deploy to GitHub Pages
-1. Push this repo
-2. Settings → Pages → Source: `main` branch → `/ (root)`
-3. Live at `https://yourusername.github.io/restaurant-app/`
+![Kitchen screen with new and cooking orders](screenshots/kitchen.jpg)
 
-## 📱 Usage Flow
-1. **Manager** prints QR codes for each table (Manager → Tables & QR → Print sheet)
-2. **Customer** scans QR → picks table → "Request to open" → gets 4-digit code
-3. **Waiter** accepts request → table gets unique code
-4. **Customer** orders → goes straight to **Kitchen** (no waiter approval step)
-5. **Kitchen** preps → marks Ready
-6. **Waiter** sees Ready → marks Served
-7. **Customer** tracks live progress → pays → earns loyalty points
+## The process
 
-## 🎮 Bonus
-- **Games**: Memory Match, Tap Challenge, Tic-Tac-Toe (cross-table multiplayer)
-- **Reviews**: Dish ratings + comments (only after served)
-- **Waiter ratings**: 5-star system per visit
-- **Sound alerts**: Role-specific notifications (kitchen chime, waiter ping)
+The app follows an order from the table to the kitchen and back, with a separate screen for each role.
 
-## 📄 License
-MIT — free to use, modify, deploy.
+A QR code only holds the table number. A waiter has to accept the request before the table gets its one-time code, so nobody can order from home by scanning a photo of the code.
 
----
+## Running the project
 
-**Built with ☕ by [oshitha sadew](https://github.com/ozisadew)**
+1. Clone the repository
+2. Run `npx serve .` in the project folder
+3. Open the address it shows, usually `http://localhost:3000`
+
+To see the staff screens, choose **Staff** and enter a demo PIN: `1111` for waiter, `2222` for kitchen or `1234` for manager. To fill the sales page, choose **Load sample sales** as the manager.
+
+To follow a whole order, open the customer and staff screens in two tabs of the same browser.
+
+## Good to know
+
+This is a demo. Payments are simulated, and data stays in one browser, so separate phones don't share orders yet.
+
+## How it can be improved
+
+- Add a backend so orders sync between devices
+- Replace the PINs with real staff logins
+- Connect a real payment provider
+
+## License
+
+[MIT](LICENSE)
